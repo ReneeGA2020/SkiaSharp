@@ -193,5 +193,27 @@ namespace SkiaSharp
 				return result;
 			}
 		}
+		/// <summary>Gets a snapshot of the Vulkan image information, including its currently tracked layout and queue family.</summary>
+		/// <param name="vkInfo">The image information if the backend is Vulkan.</param>
+		/// <returns><see langword="true"/> for a valid Vulkan backend object; otherwise <see langword="false"/>.</returns>
+		/// <remarks>This queries Skia's tracked state, not the state of externally submitted Vulkan commands.</remarks>
+		public bool GetVkImageInfo (out GRVkImageInfo vkInfo)
+		{
+			vkInfo = default;
+			fixed (GRVkImageInfo* info = &vkInfo) {
+				var result = SkiaApi.gr_backendtexture_get_vk_imageinfo (Handle, info);
+				GC.KeepAlive (this);
+				return result;
+			}
+		}
+
+		/// <summary>Notifies Skia of the current layout of a Vulkan image after an external layout transition.</summary>
+		/// <param name="imageLayout">The actual Vulkan VkImageLayout value after the external transition.</param>
+		/// <remarks>This updates tracking only; it does not record or submit a Vulkan image barrier. External work must be synchronized before the image is used again by Skia. Non-Vulkan objects are unchanged.</remarks>
+		public void SetVkImageLayout (uint imageLayout)
+		{
+			SkiaApi.gr_backendtexture_set_vk_image_layout (Handle, imageLayout);
+			GC.KeepAlive (this);
+		}
 	}
 }

@@ -26,6 +26,7 @@ namespace SkiaSharp.Tests
 		public const uint ApiVersion = (1u << 22) | (1u << 12);
 
 		private readonly Vk vk;
+		internal Vk Api => vk;
 
 		public Instance Instance { get; }
 

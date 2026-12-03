@@ -1,4 +1,4 @@
 [submodule "externals/skia"]
 	path = externals/skia
-	url = https://github.com/mono/skia.git
-	branch = skiasharp
+	url = https://github.com/ReneeGA2020/skia.git
+	branch = dev/issue-0000-vulkan-image-state
