@@ -299,6 +299,23 @@ namespace SkiaSharp
 			GC.KeepAlive (this);
 		}
 
+		/// <summary>Flushes a Vulkan surface and records a transition to the specified image layout and queue family.</summary>
+		/// <param name="surface">A Vulkan surface associated with this context.</param>
+		/// <param name="imageLayout">The Vulkan VkImageLayout value to transition to. Zero leaves the layout unchanged.</param>
+		/// <param name="queueFamilyIndex">The Vulkan queue family index. Use <see cref="uint.MaxValue"/> to leave the queue family unchanged.</param>
+		/// <returns><see langword="true"/> if the flush succeeds; otherwise <see langword="false"/>.</returns>
+		/// <remarks>Call <see cref="Submit(bool)"/> to submit the recorded work. The caller must synchronize external GPU access and notify Skia of any later external layout changes.</remarks>
+		public bool FlushVulkanSurface (SKSurface surface, uint imageLayout, uint queueFamilyIndex)
+		{
+			if (surface == null)
+				throw new ArgumentNullException (nameof (surface));
+
+			var result = SkiaApi.gr_direct_context_flush_surface_vulkan (Handle, surface.Handle, imageLayout, queueFamilyIndex);
+			GC.KeepAlive (surface);
+			GC.KeepAlive (this);
+			return result;
+		}
+
 		/// <summary>Gets the maximum supported sample count for the specified color type.</summary>
 		/// <param name="colorType">The color type.</param>
 		/// <returns>Returns the maximum supported sample count.</returns>
