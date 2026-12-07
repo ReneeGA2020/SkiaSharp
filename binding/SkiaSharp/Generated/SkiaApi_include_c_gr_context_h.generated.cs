@@ -136,6 +136,29 @@ namespace SkiaSharp
 			(gr_backendrendertarget_get_stencils_delegate ??= GetSymbol<Delegates.gr_backendrendertarget_get_stencils> ("gr_backendrendertarget_get_stencils")).Invoke (rendertarget);
 		#endif
 
+		// bool gr_backendrendertarget_get_vk_imageinfo(const gr_backendrendertarget_t* rendertarget, gr_vk_imageinfo_t* vkInfo)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		[UnmanagedCallConv (CallConvs = new[] { typeof (CallConvCdecl) })]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static partial bool gr_backendrendertarget_get_vk_imageinfo (gr_backendrendertarget_t rendertarget, GRVkImageInfo* vkInfo);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static extern bool gr_backendrendertarget_get_vk_imageinfo (gr_backendrendertarget_t rendertarget, GRVkImageInfo* vkInfo);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			[return: MarshalAs (UnmanagedType.I1)]
+			internal delegate bool gr_backendrendertarget_get_vk_imageinfo (gr_backendrendertarget_t rendertarget, GRVkImageInfo* vkInfo);
+		}
+		private static Delegates.gr_backendrendertarget_get_vk_imageinfo gr_backendrendertarget_get_vk_imageinfo_delegate;
+		internal static bool gr_backendrendertarget_get_vk_imageinfo (gr_backendrendertarget_t rendertarget, GRVkImageInfo* vkInfo) =>
+			(gr_backendrendertarget_get_vk_imageinfo_delegate ??= GetSymbol<Delegates.gr_backendrendertarget_get_vk_imageinfo> ("gr_backendrendertarget_get_vk_imageinfo")).Invoke (rendertarget, vkInfo);
+		#endif
+
 		// int gr_backendrendertarget_get_width(const gr_backendrendertarget_t* rendertarget)
 		#if !USE_DELEGATES
 		#if USE_LIBRARY_IMPORT
@@ -259,6 +282,26 @@ namespace SkiaSharp
 			(gr_backendrendertarget_new_vulkan_delegate ??= GetSymbol<Delegates.gr_backendrendertarget_new_vulkan> ("gr_backendrendertarget_new_vulkan")).Invoke (width, height, vkImageInfo);
 		#endif
 
+		// void gr_backendrendertarget_set_vk_image_layout(gr_backendrendertarget_t* rendertarget, uint32_t imageLayout)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		[UnmanagedCallConv (CallConvs = new[] { typeof (CallConvCdecl) })]
+		internal static partial void gr_backendrendertarget_set_vk_image_layout (gr_backendrendertarget_t rendertarget, UInt32 imageLayout);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern void gr_backendrendertarget_set_vk_image_layout (gr_backendrendertarget_t rendertarget, UInt32 imageLayout);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate void gr_backendrendertarget_set_vk_image_layout (gr_backendrendertarget_t rendertarget, UInt32 imageLayout);
+		}
+		private static Delegates.gr_backendrendertarget_set_vk_image_layout gr_backendrendertarget_set_vk_image_layout_delegate;
+		internal static void gr_backendrendertarget_set_vk_image_layout (gr_backendrendertarget_t rendertarget, UInt32 imageLayout) =>
+			(gr_backendrendertarget_set_vk_image_layout_delegate ??= GetSymbol<Delegates.gr_backendrendertarget_set_vk_image_layout> ("gr_backendrendertarget_set_vk_image_layout")).Invoke (rendertarget, imageLayout);
+		#endif
+
 		// void gr_backendtexture_delete(gr_backendtexture_t* texture)
 		#if !USE_DELEGATES
 		#if USE_LIBRARY_IMPORT
@@ -340,6 +383,29 @@ namespace SkiaSharp
 		private static Delegates.gr_backendtexture_get_height gr_backendtexture_get_height_delegate;
 		internal static Int32 gr_backendtexture_get_height (gr_backendtexture_t texture) =>
 			(gr_backendtexture_get_height_delegate ??= GetSymbol<Delegates.gr_backendtexture_get_height> ("gr_backendtexture_get_height")).Invoke (texture);
+		#endif
+
+		// bool gr_backendtexture_get_vk_imageinfo(const gr_backendtexture_t* texture, gr_vk_imageinfo_t* vkInfo)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		[UnmanagedCallConv (CallConvs = new[] { typeof (CallConvCdecl) })]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static partial bool gr_backendtexture_get_vk_imageinfo (gr_backendtexture_t texture, GRVkImageInfo* vkInfo);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static extern bool gr_backendtexture_get_vk_imageinfo (gr_backendtexture_t texture, GRVkImageInfo* vkInfo);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			[return: MarshalAs (UnmanagedType.I1)]
+			internal delegate bool gr_backendtexture_get_vk_imageinfo (gr_backendtexture_t texture, GRVkImageInfo* vkInfo);
+		}
+		private static Delegates.gr_backendtexture_get_vk_imageinfo gr_backendtexture_get_vk_imageinfo_delegate;
+		internal static bool gr_backendtexture_get_vk_imageinfo (gr_backendtexture_t texture, GRVkImageInfo* vkInfo) =>
+			(gr_backendtexture_get_vk_imageinfo_delegate ??= GetSymbol<Delegates.gr_backendtexture_get_vk_imageinfo> ("gr_backendtexture_get_vk_imageinfo")).Invoke (texture, vkInfo);
 		#endif
 
 		// int gr_backendtexture_get_width(const gr_backendtexture_t* texture)
@@ -488,6 +554,26 @@ namespace SkiaSharp
 			(gr_backendtexture_new_vulkan_delegate ??= GetSymbol<Delegates.gr_backendtexture_new_vulkan> ("gr_backendtexture_new_vulkan")).Invoke (width, height, vkInfo);
 		#endif
 
+		// void gr_backendtexture_set_vk_image_layout(gr_backendtexture_t* texture, uint32_t imageLayout)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		[UnmanagedCallConv (CallConvs = new[] { typeof (CallConvCdecl) })]
+		internal static partial void gr_backendtexture_set_vk_image_layout (gr_backendtexture_t texture, UInt32 imageLayout);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern void gr_backendtexture_set_vk_image_layout (gr_backendtexture_t texture, UInt32 imageLayout);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate void gr_backendtexture_set_vk_image_layout (gr_backendtexture_t texture, UInt32 imageLayout);
+		}
+		private static Delegates.gr_backendtexture_set_vk_image_layout gr_backendtexture_set_vk_image_layout_delegate;
+		internal static void gr_backendtexture_set_vk_image_layout (gr_backendtexture_t texture, UInt32 imageLayout) =>
+			(gr_backendtexture_set_vk_image_layout_delegate ??= GetSymbol<Delegates.gr_backendtexture_set_vk_image_layout> ("gr_backendtexture_set_vk_image_layout")).Invoke (texture, imageLayout);
+		#endif
+
 		// void gr_direct_context_abandon_context(gr_direct_context_t* context)
 		#if !USE_DELEGATES
 		#if USE_LIBRARY_IMPORT
@@ -626,6 +712,29 @@ namespace SkiaSharp
 		private static Delegates.gr_direct_context_flush_surface gr_direct_context_flush_surface_delegate;
 		internal static void gr_direct_context_flush_surface (gr_direct_context_t context, sk_surface_t surface) =>
 			(gr_direct_context_flush_surface_delegate ??= GetSymbol<Delegates.gr_direct_context_flush_surface> ("gr_direct_context_flush_surface")).Invoke (context, surface);
+		#endif
+
+		// bool gr_direct_context_flush_surface_vulkan(gr_direct_context_t* context, sk_surface_t* surface, uint32_t imageLayout, uint32_t queueFamilyIndex)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		[UnmanagedCallConv (CallConvs = new[] { typeof (CallConvCdecl) })]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static partial bool gr_direct_context_flush_surface_vulkan (gr_direct_context_t context, sk_surface_t surface, UInt32 imageLayout, UInt32 queueFamilyIndex);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static extern bool gr_direct_context_flush_surface_vulkan (gr_direct_context_t context, sk_surface_t surface, UInt32 imageLayout, UInt32 queueFamilyIndex);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			[return: MarshalAs (UnmanagedType.I1)]
+			internal delegate bool gr_direct_context_flush_surface_vulkan (gr_direct_context_t context, sk_surface_t surface, UInt32 imageLayout, UInt32 queueFamilyIndex);
+		}
+		private static Delegates.gr_direct_context_flush_surface_vulkan gr_direct_context_flush_surface_vulkan_delegate;
+		internal static bool gr_direct_context_flush_surface_vulkan (gr_direct_context_t context, sk_surface_t surface, UInt32 imageLayout, UInt32 queueFamilyIndex) =>
+			(gr_direct_context_flush_surface_vulkan_delegate ??= GetSymbol<Delegates.gr_direct_context_flush_surface_vulkan> ("gr_direct_context_flush_surface_vulkan")).Invoke (context, surface, imageLayout, queueFamilyIndex);
 		#endif
 
 		// void gr_direct_context_free_gpu_resources(gr_direct_context_t* context)
